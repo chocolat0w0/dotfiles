@@ -6,6 +6,7 @@
 #   git-safe-switch --check <ref>         切り替えずに、読み取り専用マウント配下に差分がないかだけを判定する
 # 読み取り専用マウント配下に差分がある操作は実行せず、ホストでの実行を促す。
 # 失敗したら元のブランチへ戻し、戻せなければ状態を表示してホストでの復旧を促す。
+# 成功して yarn.lock が変わったときは、依存を入れ直すよう表示する（node_modules はブランチに追従しない）。
 #
 # 終了コード: 0 成功 / 1 git が何も変えずに拒否した / 2 読み取り専用マウントに差分がある /
 #             3 失敗したので元に戻した / 4 元に戻せなかった / 64 引数の誤り
@@ -13,7 +14,7 @@
 set -u
 
 usage() {
-  sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
   exit "${1:-64}"
 }
 
@@ -121,6 +122,9 @@ esac
 status=$?
 
 if [ "$status" -eq 0 ] && [ "$(git rev-parse HEAD)" = "$target_sha" ] && tracked_clean; then
+  if ! git diff --quiet "$orig_sha" "$target_sha" -- yarn.lock; then
+    echo "git-safe-switch: yarn.lock が変わりました。確認や push の前に yarn install --immutable を実行してください。" >&2
+  fi
   exit 0
 fi
 
