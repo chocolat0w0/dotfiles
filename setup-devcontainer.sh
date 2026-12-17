@@ -114,6 +114,7 @@ echo "setup agent scripts"
 mkdir -p "${HOME}/.local/bin" "${HOME}/.claude/hooks"
 ln -nfs "${script_dir}/devcontainer/bin/git-safe-switch" "${HOME}/.local/bin/git-safe-switch"
 ln -nfs "${script_dir}/devcontainer/home/.claude/hooks/guard-git-worktree-rewrite.py" "${HOME}/.claude/hooks/guard-git-worktree-rewrite.py"
+ln -nfs "${script_dir}/devcontainer/home/.claude/hooks/guard-crit-comment-help.py" "${HOME}/.claude/hooks/guard-crit-comment-help.py"
 
 echo "setup Claude Code"
 copy_file_if_missing "${script_dir}/devcontainer/home/.claude/settings.json" "${HOME}/.claude/settings.json" 0644

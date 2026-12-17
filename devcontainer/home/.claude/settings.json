@@ -39,6 +39,10 @@
           {
             "type": "command",
             "command": "f=~/.claude/hooks/guard-git-worktree-rewrite.py; [ ! -f \"$f\" ] || python3 \"$f\""
+          },
+          {
+            "type": "command",
+            "command": "f=~/.claude/hooks/guard-crit-comment-help.py; [ ! -f \"$f\" ] || python3 \"$f\""
           }
         ]
       }
